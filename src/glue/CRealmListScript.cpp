@@ -4,9 +4,9 @@
 #include "glue/CGlueMgr.hpp"
 #include "glue/CRealmList.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
 #include "ui/Util.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 #include <storm/String.hpp>

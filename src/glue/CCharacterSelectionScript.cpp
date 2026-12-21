@@ -2,9 +2,9 @@
 #include "db/Db.hpp"
 #include "glue/CCharacterSelection.hpp"
 #include "object/client/CGUnit_C.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
 #include "ui/simple/CSimpleModelFFX.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

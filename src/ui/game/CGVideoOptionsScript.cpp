@@ -3,9 +3,9 @@
 #include "console/Detect.hpp"
 #include "gx/Adapter.hpp"
 #include "gx/Gx.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
 #include "ui/game/CGVideoOptions.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <tempest/Vector.hpp>
 

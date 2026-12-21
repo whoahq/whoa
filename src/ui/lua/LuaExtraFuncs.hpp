@@ -1,5 +1,5 @@
-#ifndef UI_LUA_EXTRA_FUNCS_HPP
-#define UI_LUA_EXTRA_FUNCS_HPP
+#ifndef UI_LUA_LUA_EXTRA_FUNCS_HPP
+#define UI_LUA_LUA_EXTRA_FUNCS_HPP
 
 #include <cstdint>
 

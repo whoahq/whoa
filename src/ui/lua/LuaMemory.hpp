@@ -1,5 +1,5 @@
-#ifndef UI_LUA_MEMORY_HPP
-#define UI_LUA_MEMORY_HPP
+#ifndef UI_LUA_LUA_MEMORY_HPP
+#define UI_LUA_LUA_MEMORY_HPP
 
 #include <cstdlib>
 

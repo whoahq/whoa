@@ -1,8 +1,8 @@
 #include "ui/CScriptRegion.hpp"
 #include "ui/CScriptObject.hpp"
 #include "ui/CScriptRegionScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleTop.hpp"
-#include "util/Lua.hpp"
 #include <common/XML.hpp>
 
 int32_t CScriptRegion::s_objectType;

@@ -2,7 +2,7 @@
 #include "client/ClientServices.hpp"
 #include "net/Login.hpp"
 #include "ui/FrameScript.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace BattlenetUI {

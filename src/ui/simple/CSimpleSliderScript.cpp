@@ -1,6 +1,6 @@
 #include "ui/simple/CSimpleSliderScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleSlider.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

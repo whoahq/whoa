@@ -1,7 +1,7 @@
 #include "ui/game/CharacterInfoScript.hpp"
 #include "db/Db.hpp"
+#include "ui/Lua.hpp"
 #include "ui/FrameScript.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {

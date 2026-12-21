@@ -1,6 +1,7 @@
 file(GLOB PRIVATE_SOURCES
     "*.cpp"
     "game/*.cpp"
+    "lua/*.cpp"
     "simple/*.cpp"
 )
 
@@ -26,6 +27,7 @@ target_link_libraries(ui
         object
         util
     PUBLIC
+        lua-5.1
         common
         storm
         tempest

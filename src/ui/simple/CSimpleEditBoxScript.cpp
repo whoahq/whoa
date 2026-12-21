@@ -1,6 +1,6 @@
 #include "ui/simple/CSimpleEditBoxScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleEditBox.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

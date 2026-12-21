@@ -1,5 +1,5 @@
 #include "ui/ScriptFunctionsShared.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

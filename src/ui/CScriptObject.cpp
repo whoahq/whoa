@@ -1,7 +1,7 @@
 #include "ui/CScriptObject.hpp"
 #include "ui/CScriptObjectScript.hpp"
+#include "ui/Lua.hpp"
 #include "util/CStatus.hpp"
-#include "util/Lua.hpp"
 #include <cstdint>
 #include <common/XML.hpp>
 #include <storm/String.hpp>

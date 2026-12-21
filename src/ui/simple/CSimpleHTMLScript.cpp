@@ -1,6 +1,6 @@
 #include "ui/simple/CSimpleHTMLScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleHTML.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

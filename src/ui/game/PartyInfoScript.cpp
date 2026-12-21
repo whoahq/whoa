@@ -1,7 +1,7 @@
 #include "ui/game/PartyInfoScript.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/game/CGPartyInfo.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {

@@ -1,5 +1,6 @@
 #include "ui/simple/ScriptMethods.hpp"
 #include "ui/FrameXML.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
 #include "ui/simple/CSimpleButton.hpp"
 #include "ui/simple/CSimpleCheckbox.hpp"
@@ -15,7 +16,6 @@
 #include "ui/simple/CSimpleStatusBar.hpp"
 #include "ui/simple/CSimpleTexture.hpp"
 #include "util/CStatus.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <common/XML.hpp>
 #include <storm/String.hpp>

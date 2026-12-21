@@ -1,6 +1,6 @@
 #include "ui/CScriptObjectScript.hpp"
 #include "ui/CScriptObject.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include <cstdint>
 
 int32_t CScriptObject_GetObjectType(lua_State* L) {
