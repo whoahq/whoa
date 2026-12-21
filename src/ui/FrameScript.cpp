@@ -1,9 +1,9 @@
 #include "ui/FrameScript.hpp"
 #include "ui/FrameScriptInternal.hpp"
 #include "ui/FrameScript_Object.hpp"
-#include "ui/LuaMemory.hpp"
+#include "ui/Lua.hpp"
+#include "ui/lua/LuaMemory.hpp"
 #include "util/CStatus.hpp"
-#include "util/Lua.hpp"
 #include "util/SFile.hpp"
 #include <algorithm>
 #include <cstdint>

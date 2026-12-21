@@ -4,9 +4,9 @@
 #include "gx/Transform.hpp"
 #include "ui/CRenderBatch.hpp"
 #include "ui/FrameXML.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleScrollFrameScript.hpp"
 #include "util/CStatus.hpp"
-#include "util/Lua.hpp"
 #include <common/XML.hpp>
 #include <tempest/Matrix.hpp>
 #include <cmath>

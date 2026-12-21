@@ -1,7 +1,7 @@
 #include "ui/simple/CSimpleScrollFrameScript.hpp"
 #include "gx/Coordinate.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleScrollFrame.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

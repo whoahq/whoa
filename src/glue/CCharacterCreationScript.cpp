@@ -6,10 +6,10 @@
 #include "net/Connection.hpp"
 #include "object/client/CGUnit_C.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
 #include "ui/game/CGLookingForGroup.hpp"
 #include "ui/simple/CSimpleModelFFX.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

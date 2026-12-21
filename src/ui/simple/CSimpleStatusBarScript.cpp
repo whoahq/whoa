@@ -1,7 +1,7 @@
 #include "ui/simple/CSimpleStatusBarScript.hpp"
-#include "ui/simple/CSimpleStatusBar.hpp"
 #include "ui/FrameScript.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
+#include "ui/simple/CSimpleStatusBar.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {

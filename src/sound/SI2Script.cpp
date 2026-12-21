@@ -1,7 +1,7 @@
 #include "sound/SI2Script.hpp"
 #include "sound/SI2.hpp"
+#include "ui/Lua.hpp"
 #include "ui/Types.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 int32_t Script_PlaySound(lua_State* L) {

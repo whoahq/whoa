@@ -8,10 +8,10 @@
 #include "net/connection/ClientConnection.hpp"
 #include "sound/Interface.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/ScriptFunctionsShared.hpp"
 #include "ui/Types.hpp"
 #include "ui/simple/CSimpleTop.hpp"
-#include "util/Lua.hpp"
 #include "util/SFile.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>

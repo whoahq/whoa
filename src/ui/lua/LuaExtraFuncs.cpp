@@ -1,7 +1,7 @@
-#include "ui/LuaExtraFuncs.hpp"
+#include "ui/lua/LuaExtraFuncs.hpp"
 #include "ui/FrameScript.hpp"
 #include "ui/FrameScriptInternal.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

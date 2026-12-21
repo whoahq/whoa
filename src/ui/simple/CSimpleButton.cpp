@@ -1,13 +1,13 @@
 #include "ui/simple/CSimpleButton.hpp"
 #include "event/Input.hpp"
 #include "ui/LoadXML.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleButtonScript.hpp"
 #include "ui/simple/CSimpleFont.hpp"
 #include "ui/simple/CSimpleFontString.hpp"
 #include "ui/simple/CSimpleTexture.hpp"
 #include "ui/simple/CSimpleTop.hpp"
 #include "util/CStatus.hpp"
-#include "util/Lua.hpp"
 #include <common/Time.hpp>
 #include <common/XML.hpp>
 #include <storm/String.hpp>

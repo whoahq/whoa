@@ -26,7 +26,6 @@ target_include_directories(util
 target_link_libraries(util
     PUBLIC
         freetype-2.0
-        lua-5.1
         common
         storm
         tempest

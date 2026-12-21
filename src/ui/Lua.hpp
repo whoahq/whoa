@@ -1,5 +1,5 @@
-#ifndef UTIL_LUA_HPP
-#define UTIL_LUA_HPP
+#ifndef UI_LUA_HPP
+#define UI_LUA_HPP
 
 extern "C" {
     #include "lua.h"

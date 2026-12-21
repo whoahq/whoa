@@ -1,5 +1,5 @@
 #include "ui/Util.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include <storm/String.hpp>
 
 const char* LanguageProcess(const char* string) {

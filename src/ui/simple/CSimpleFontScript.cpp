@@ -1,6 +1,6 @@
 #include "ui/simple/CSimpleFontScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleFont.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

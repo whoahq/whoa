@@ -1,5 +1,5 @@
 #include "ui/FrameScript_Object.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
 #include <cstdint>
 #include <storm/String.hpp>
 

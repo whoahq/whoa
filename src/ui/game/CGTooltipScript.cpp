@@ -1,7 +1,7 @@
 #include "ui/game/CGTooltipScript.hpp"
-#include "ui/game/CGTooltip.hpp"
 #include "ui/FrameScript.hpp"
-#include "util/Lua.hpp"
+#include "ui/Lua.hpp"
+#include "ui/game/CGTooltip.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {

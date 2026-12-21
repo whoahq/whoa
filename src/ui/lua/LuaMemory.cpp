@@ -1,4 +1,4 @@
-#include "ui/LuaMemory.hpp"
+#include "ui/lua/LuaMemory.hpp"
 #include "ui/FrameScript.hpp"
 #include <cstring>
 #include <new>

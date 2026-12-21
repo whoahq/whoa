@@ -1,7 +1,7 @@
 #include "ui/game/TradeInfoScript.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/game/CGTradeInfo.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {

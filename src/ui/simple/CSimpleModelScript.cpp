@@ -1,6 +1,6 @@
 #include "ui/simple/CSimpleModelScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/simple/CSimpleModel.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 #include <cstdint>
 

@@ -1,7 +1,7 @@
 #include "ui/game/RaidInfoScript.hpp"
 #include "ui/FrameScript.hpp"
+#include "ui/Lua.hpp"
 #include "ui/game/CGRaidInfo.hpp"
-#include "util/Lua.hpp"
 #include "util/Unimplemented.hpp"
 
 namespace {
