@@ -2,11 +2,11 @@
 
 [![Push](https://github.com/whoahq/whoa/actions/workflows/push.yml/badge.svg)](https://github.com/whoahq/whoa/actions/workflows/push.yml)
 
-Welcome to Whoa, an unofficial open source implementation of the World of Warcraft 3.3.5a (build 12340) game client in C++11.
+Welcome to Whoa, an unofficial open source implementation of the World of Warcraft 3.3.5a (build 12340) game client in C++11 targeting modern compilers and platforms.
 
 ## Supported Platforms
 
-Currently, Windows 10+ and macOS 10.14+ are supported, including recent versions of macOS on M1 and M2 processors. Support for Linux is in progress.
+Currently, Windows 10+ and macOS 10.14+ are supported, including recent versions of macOS on Apple Silicon processors. Support for Linux is in progress.
 
 ## Building
 

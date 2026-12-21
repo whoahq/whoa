@@ -4,13 +4,13 @@ Thanks for making a contribution to Whoa!
 
 ## Whoa is 3.3.5a (build 12340)
 
-Since Whoa is a faithful implementation of the original 3.3.5a (build 12340) client, there are some important considerations to keep in mind regarding accuracy:
+Since Whoa is a faithful implementation of the original 3.3.5a (build 12340) client, there are some important considerations to keep in mind regarding accuracy when contributing to the project:
+
+* Whoa is **NOT** a decompilation project, and as such, does not attempt to perfectly match the exact machine code of the original client. Whoa treats the original client's function signatures, function behaviors, class names, class layouts, structs, and enums as the client's defacto API, and attempts to maintain a clean room implementation against this API.
+
+* When an original name is not known, attempt to use names based on behavior. If behavior is not understood, attempt to use names based on offsets until behavior can be determined.
 
 * Do not assume behavior present in another version of the client is present in 3.3.5a (build 12340). Always verify 3.3.5a (build 12340) contains the behavior before trying to contribute it.
-
-* Please use disassemblers and debuggers with 3.3.5a (build 12340) to determine original layouts and behaviors.
-
-* Make every effort to maintain equivalent function signatures, function behaviors, class names, class layouts, structs, and enums as the original client. When an original name is not known, attempt to use names based on behavior. If behavior is not known, attempt to use names based on offsets.
 
 * Occasionally, original layouts or behaviors must be changed to permit compilation on modern 64-bit systems. When behaviors differ for compatibility, the original behavior should be documented, and the variance explained.
 
@@ -31,6 +31,8 @@ Since Whoa is a faithful implementation of the original 3.3.5a (build 12340) cli
 * Title pull requests like commit messages.
 
 ## Code Style
+
+* For C++ code, always adhere to C++11 standards.
 
 * Follow formatting and style guidelines per the rules defined in `.clang-format` and `.editorconfig`. Ideally, configure your IDE to use both files.
 
