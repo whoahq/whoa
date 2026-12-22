@@ -4,6 +4,7 @@ if(WHOA_SYSTEM_MAC)
         "stub/Mac.mm"
         "gx/*.cpp"
         "gx/font/*.cpp"
+        "ui/lua/*.cpp"
         "util/*.cpp"
         "util/time/*.cpp"
     )
@@ -19,6 +20,7 @@ if(WHOA_SYSTEM_MAC)
             client
             event
             gx
+            ui
             util
             "-framework AppKit"
             "-framework Carbon"
@@ -31,6 +33,7 @@ if(WHOA_SYSTEM_WIN OR WHOA_SYSTEM_LINUX)
         "Test.cpp"
         "gx/*.cpp"
         "gx/font/*.cpp"
+        "ui/lua/*.cpp"
         "util/*.cpp"
     )
 
@@ -41,6 +44,7 @@ if(WHOA_SYSTEM_WIN OR WHOA_SYSTEM_LINUX)
             client
             event
             gx
+            ui
             util
     )
 endif()

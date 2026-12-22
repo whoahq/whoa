@@ -43,7 +43,6 @@ extern int32_t g_glueFrameScriptGenders[UNITSEX_LAST];
 
 namespace FrameScript {
     extern void* s_mempool;
-    extern int32_t s_blocksizes[9];
     extern lua_State* s_context;
     extern int64_t s_scriptTimeUsed;
     extern int32_t s_scriptProfileEnabled;

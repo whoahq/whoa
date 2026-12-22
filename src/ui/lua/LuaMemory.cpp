@@ -1,131 +1,102 @@
 #include "ui/lua/LuaMemory.hpp"
-#include "ui/FrameScript.hpp"
+#include <algorithm>
+#include <cstdint>
 #include <cstring>
-#include <new>
 #include <common/MemPool.hpp>
 #include <storm/Memory.hpp>
 
-void* luaM_initPool() {
-    void* m = SMemAlloc(sizeof(MemPool*) * 9, __FILE__, __LINE__, 0x0);
-    MemPool** pools = (MemPool**)m;
+static constexpr size_t s_blocksizes[] = {
+    16,
+    24,
+    32,
+    40,
+    64,
+    80,
+    128,
+    160,
+    256
+};
 
-    uint32_t v2 = 0;
+namespace {
 
-    size_t v5;
-    size_t v6;
+constexpr int32_t NUM_POOLS = sizeof(s_blocksizes) / sizeof(s_blocksizes[0]);
 
-    do {
-        auto poolMem = SMemAlloc(sizeof(MemPool), __FILE__, __LINE__, 0x0);
-        auto v4 = new (poolMem) MemPool();
+int32_t FindPoolIndex(size_t size) {
+    for (int32_t i = 0; i < NUM_POOLS; i++) {
+        if (size <= s_blocksizes[i]) {
+            return i;
+        }
+    }
 
-        pools[v2] = v4;
+    return -1;
+}
 
-        v5 = FrameScript::s_blocksizes[v2];
-        v6 = FrameScript::s_blocksizes[v2] << 10;
+}
 
-        v4->Init(v5, v6);
+extern "C" void* luaM_initPool() {
+    auto pools = static_cast<MemPool**>(STORM_ALLOC(sizeof(MemPool*) * NUM_POOLS));
 
-        ++v2;
-    } while (v2 < 9);
+    for (int32_t i = 0; i < NUM_POOLS; i++) {
+        pools[i] = STORM_NEW(MemPool);
+        pools[i]->Init(s_blocksizes[i], s_blocksizes[i] * 1024);
+    }
 
     return pools;
 }
 
-void* luaM_reallocPool(void* ud, void* ptr, size_t osize, size_t nsize) {
-    void* result; // eax
-    signed int v5; // esi
-    signed int v6; // edx
-    signed int v7; // ecx
-    signed int v8; // ecx
-    void *v9; // eax
-    void *v10; // edi
-    size_t v11; // eax
-    signed int v12; // [esp+Ch] [ebp-4h]
-
-    MemPool** mempool = (MemPool**)ud;
-
-    result = ptr;
-
-    v5 = -1;
-    v6 = -1;
-    v12 = -1;
-
-    if (ptr) {
-        v7 = 0;
-
-        while (osize > FrameScript::s_blocksizes[v7]) {
-            if (++v7 >= 9) {
-                goto LABEL_7;
-            }
-        }
-
-        v12 = v7;
-        v5 = v7;
+extern "C" void luaM_freePool(void* ud) {
+    if (!ud) {
+        return;
     }
 
-LABEL_7:
-    if (nsize) {
-        v8 = 0;
+    auto pools = static_cast<MemPool**>(ud);
 
-        while (nsize > FrameScript::s_blocksizes[v8]) {
-            if (++v8 >= 9) {
-                goto LABEL_18;
-            }
-        }
+    for (int32_t i = 0; i < NUM_POOLS; i++) {
+        delete pools[i];
+    }
 
-        v6 = v8;
+    STORM_FREE(ud);
+}
 
-LABEL_18:
-        if (v5 == v6) {
-            if (v5 < 0) {
-                result = SMemReAlloc(ptr, nsize, ".\\src\\lmemPool.cpp", 311, 0);
-            }
-        } else {
-            if (v6 < 0) {
-                v9 = SMemAlloc(nsize, ".\\src\\lmemPool.cpp", 326, 0);
+extern "C" void* luaM_reallocPool(void* ud, void* block, size_t osize, size_t nsize) {
+    auto pools = static_cast<MemPool**>(ud);
+    int32_t oldPool = block ? FindPoolIndex(osize) : -1;
+
+    if (nsize == 0) {
+        if (block) {
+            if (oldPool >= 0) {
+                pools[oldPool]->MemFree(block);
             } else {
-                // Pretty sure: MemPool::MemAlloc
-                // v9 = sub_855820(*((_DWORD *)a1 + v6));
-                v9 = mempool[v6]->MemAlloc();
+                STORM_FREE(block);
             }
-
-            v10 = v9;
-
-            if (ptr) {
-                v11 = osize;
-
-                if (osize >= nsize) {
-                    v11 = nsize;
-                }
-
-                memcpy(v10, ptr, v11);
-
-                if (v12 >= 0) {
-                    // Pretty sure: MemPool::MemFree
-                    // sub_855670(*((_DWORD *)a1 + v12), ptr);
-                    mempool[v12]->MemFree(ptr);
-                    return v10;
-                }
-
-                SMemFree(ptr, ".\\src\\lmemPool.cpp", 338, 0);
-            }
-
-            result = v10;
-        }
-    } else {
-        if (ptr) {
-            if (v5 >= 0) {
-                // Pretty sure: MemPool::MemFree
-                // sub_855670(*((_DWORD *)a1 + v5), ptr);
-                mempool[v5]->MemFree(ptr);
-                return 0;
-            }
-
-            SMemFree(ptr, ".\\src\\lmemPool.cpp", 276, 0);
         }
 
-        result = 0;
+        return nullptr;
     }
 
-    return result;
+    int32_t newPool = FindPoolIndex(nsize);
+
+    if (oldPool == newPool) {
+        if (oldPool < 0) {
+            return SMemReAlloc(block, nsize, __FILE__, __LINE__);
+        }
+
+        return block;
+    }
+
+    void* newBlock = (newPool >= 0)
+        ? pools[newPool]->MemAlloc()
+        : STORM_ALLOC(nsize);
+
+    if (block) {
+        memcpy(newBlock, block, std::min(osize, nsize));
+
+        if (oldPool >= 0) {
+            pools[oldPool]->MemFree(block);
+        } else {
+            STORM_FREE(block);
+        }
+    }
+
+    return newBlock;
 }

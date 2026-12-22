@@ -30,8 +30,6 @@ int32_t FrameScript::s_handlingError;
 TSFixedArray<FrameScript_EventObject*> FrameScript::s_scriptEvents;
 TSHashTable<FrameScript_EventObject, HASHKEY_STRI> FrameScript::s_scriptEventsHash;
 
-int32_t FrameScript::s_blocksizes[9] = { 0x10, 0x18, 0x20, 0x28, 0x40, 0x50, 0x80, 0xa0, 0x100 };
-
 const char* FrameScript::s_compat_lua = R"(
 -------------------------------------------------------------------
 -- Table library
@@ -160,6 +158,12 @@ void FrameScript_CreateEvents(const char* names[], uint32_t count) {
 }
 
 void FrameScript_Destroy() {
+    lua_close(FrameScript::s_context);
+    FrameScript::s_context = nullptr;
+
+    luaM_freePool(FrameScript::s_mempool);
+    FrameScript::s_mempool = nullptr;
+
     // TODO
 }
 
