@@ -25,6 +25,89 @@
 
 
 
+static unsigned int sgetu8 (const char *s, int *len) {
+  unsigned int c;
+  int extra, i;
+  if (len) *len = 0;
+  if (!s) return (unsigned int)-1;
+  c = uchar(*s++);
+  if (!c) return (unsigned int)-1;
+  if (len) ++(*len);
+  if ((c & 0xFE) == 0xFC) {
+    c &= 0x01;
+    extra = 5;
+  }
+  else if ((c & 0xFC) == 0xF8) {
+    c &= 0x03;
+    extra = 4;
+  }
+  else if ((c & 0xF8) == 0xF0) {
+    c &= 0x07;
+    extra = 3;
+  }
+  else if ((c & 0xF0) == 0xE0) {
+    c &= 0x0F;
+    extra = 2;
+  }
+  else if ((c & 0xE0) == 0xC0) {
+    c &= 0x1F;
+    extra = 1;
+  }
+  else {
+    if (c & 0x80) return 0x80000000u;
+    return c;
+  }
+  for (i = 0; i < extra; i++) {
+    unsigned char b = uchar(*s++);
+    if (!b) return (unsigned int)-1;
+    if (len) ++(*len);
+    if ((b & 0xC0) != 0x80) return 0x80000000u;
+    c = (c << 6) | (b & 0x3F);
+  }
+  return c;
+}
+
+
+static char *sputu8 (unsigned int c, char *buf) {
+  if (!buf) return NULL;
+  if (c < 0x80) {
+    *buf++ = (char)c;
+  }
+  else if (c < 0x800) {
+    *buf++ = (char)((c >> 6) | 0xC0);
+    *buf++ = (char)((c & 0x3F) | 0x80);
+  }
+  else if (c < 0x10000) {
+    *buf++ = (char)((c >> 12) | 0xE0);
+    *buf++ = (char)(((c >> 6) & 0x3F) | 0x80);
+    *buf++ = (char)((c & 0x3F) | 0x80);
+  }
+  else if (c < 0x200000) {
+    *buf++ = (char)((c >> 18) | 0xF0);
+    *buf++ = (char)(((c >> 12) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 6) & 0x3F) | 0x80);
+    *buf++ = (char)((c & 0x3F) | 0x80);
+  }
+  else if (c < 0x400000) {
+    *buf++ = (char)((c >> 24) | 0xF8);
+    *buf++ = (char)(((c >> 18) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 12) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 6) & 0x3F) | 0x80);
+    *buf++ = (char)((c & 0x3F) | 0x80);
+  }
+  else if (c < 0x80000000u) {
+    *buf++ = (char)((c >> 30) | 0xFC);
+    *buf++ = (char)(((c >> 24) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 18) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 12) & 0x3F) | 0x80);
+    *buf++ = (char)(((c >> 6) & 0x3F) | 0x80);
+    *buf++ = (char)((c & 0x3F) | 0x80);
+  }
+  *buf = '\0';
+  return buf;
+}
+
+
 static int str_len (lua_State *L) {
   size_t l;
   luaL_checklstring(L, 1, &l);
@@ -70,8 +153,24 @@ static int str_lower (lua_State *L) {
   luaL_Buffer b;
   const char *s = luaL_checklstring(L, 1, &l);
   luaL_buffinit(L, &b);
-  for (i=0; i<l; i++)
-    luaL_addchar(&b, tolower(uchar(s[i])));
+  for (i = 0; i < l; ) {
+    int step;
+    unsigned int c = sgetu8(s + i, &step);
+    char out[8];
+    char *end, *p;
+    if (c >= 'A' && c <= 'Z')
+      c += 0x20;
+    else if (c >= 0xC0 && c <= 0xDE)
+      c += 0x20;
+    else if (c >= 0x410 && c <= 0x42F)
+      c += 0x20;
+    else if (c == 0x401)
+      c = 0x451;
+    end = sputu8(c, out);
+    for (p = out; p < end; p++)
+      luaL_addchar(&b, *p);
+    i += step;
+  }
   luaL_pushresult(&b);
   return 1;
 }
@@ -83,8 +182,24 @@ static int str_upper (lua_State *L) {
   luaL_Buffer b;
   const char *s = luaL_checklstring(L, 1, &l);
   luaL_buffinit(L, &b);
-  for (i=0; i<l; i++)
-    luaL_addchar(&b, toupper(uchar(s[i])));
+  for (i = 0; i < l; ) {
+    int step;
+    unsigned int c = sgetu8(s + i, &step);
+    char out[8];
+    char *end, *p;
+    if (c >= 'a' && c <= 'z')
+      c -= 0x20;
+    else if (c >= 0xE0 && c <= 0xFE)
+      c -= 0x20;
+    else if (c >= 0x430 && c <= 0x44F)
+      c -= 0x20;
+    else if (c == 0x451)
+      c = 0x401;
+    end = sputu8(c, out);
+    for (p = out; p < end; p++)
+      luaL_addchar(&b, *p);
+    i += step;
+  }
   luaL_pushresult(&b);
   return 1;
 }
