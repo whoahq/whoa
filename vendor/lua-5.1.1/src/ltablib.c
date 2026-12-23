@@ -131,6 +131,29 @@ static int tremove (lua_State *L) {
 }
 
 
+static int tremovemulti (lua_State *L) {
+  int e = aux_getn(L, 1);
+  int pos = luaL_optint(L, 2, e);
+  int count = luaL_optint(L, 3, 1);
+  int i;
+  if (e == 0) return 0;  /* table is `empty' */
+  if (pos <= 0 || count < 0 || pos > e || pos + count - 1 > e)
+    return luaL_error(L, "parameters out of bounds");
+  lua_checkstack(L, count);
+  for (i = pos; i < pos + count; i++)
+    lua_rawgeti(L, 1, i);
+  for (; pos < e; pos++) {
+    lua_rawgeti(L, 1, pos + count);
+    lua_rawseti(L, 1, pos);
+  }
+  for (; pos < e + count; pos++) {
+    lua_pushnil(L);
+    lua_rawseti(L, 1, pos);
+  }
+  return count;
+}
+
+
 static int tconcat (lua_State *L) {
   luaL_Buffer b;
   size_t lsep;
@@ -257,6 +280,20 @@ static int sort (lua_State *L) {
 /* }====================================================== */
 
 
+static int wipe (lua_State *L) {
+  luaL_checktype(L, 1, LUA_TTABLE);
+  luaL_checkstack(L, 3, "");
+  lua_pushnil(L);
+  while (lua_next(L, -2) != 0) {
+    lua_pop(L, 1);
+    lua_pushvalue(L, -1);
+    lua_pushnil(L);
+    lua_rawset(L, 1);
+  }
+  return 1;
+}
+
+
 static const luaL_Reg tab_funcs[] = {
   {"concat", tconcat},
   {"foreach", foreach},
@@ -265,8 +302,10 @@ static const luaL_Reg tab_funcs[] = {
   {"maxn", maxn},
   {"insert", tinsert},
   {"remove", tremove},
+  {"removemulti", tremovemulti},
   {"setn", setn},
   {"sort", sort},
+  {"wipe", wipe},
   {NULL, NULL}
 };
 
