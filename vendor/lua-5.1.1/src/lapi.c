@@ -36,6 +36,8 @@ const char lua_ident[] =
   "$Authors: " LUA_AUTHORS " $\n"
   "$URL: www.lua.org $\n";
 
+static int lua_decimalconvert = 0;
+
 
 
 #define api_checknelems(L, n)	api_check(L, (n) <= (L->top - L->base))
@@ -994,6 +996,32 @@ LUA_API void lua_concat (lua_State *L, int n) {
   }
   /* else n == 1; nothing to do */
   lua_unlock(L);
+}
+
+
+LUA_API void lua_setdecimalconversion (int enable) {
+  lua_decimalconvert = (enable != 0);
+}
+
+
+LUA_API void lua_convertdecimal (char *str) {
+  char *end;
+  if (!lua_decimalconvert) return;
+  end = str + strlen(str);
+  while (*str && str < end) {
+    if (*str < '0' || *str > '9') {
+      str++;
+      continue;
+    }
+    while ((*str >= '0' && *str <= '9') || *str == '.' || *str == ',') {
+      if (*str == ',' && str[1] >= '0' && str[1] <= '9')
+        *str = '.';
+      else if (*str == '.' && str[1] >= '0' && str[1] <= '9')
+        *str = ',';
+      str++;
+    }
+    str++;
+  }
 }
 
 

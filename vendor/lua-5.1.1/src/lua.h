@@ -358,6 +358,13 @@ struct lua_Debug {
 /* }====================================================================== */
 
 
+/*
+** Blizzard extensions
+*/
+LUA_API void lua_setdecimalconversion (int enable);
+LUA_API void lua_convertdecimal (char *str);
+
+
 /******************************************************************************
 * Copyright (C) 1994-2006 Lua.org, PUC-Rio.  All rights reserved.
 *
