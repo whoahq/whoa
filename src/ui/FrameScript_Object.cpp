@@ -147,8 +147,7 @@ void FrameScript_Object::RegisterScriptObject(const char* name) {
     if (name) {
         int32_t v8 = 0;
 
-        lua_pushstring(L, name);
-        lua_rawget(L, LUA_GLOBALSINDEX);
+        lua_getglobal(L, name);
 
         if (lua_type(L, -1)) {
             v8 = 1;
@@ -158,9 +157,7 @@ void FrameScript_Object::RegisterScriptObject(const char* name) {
 
         if (!v8) {
             lua_rawgeti(L, LUA_REGISTRYINDEX, this->lua_objectRef);
-            lua_pushstring(L, name);
-            lua_insert(L, -2);
-            lua_rawset(L, LUA_GLOBALSINDEX);
+            lua_setglobal(L, name);
         }
     }
 }
@@ -232,9 +229,7 @@ void FrameScript_Object::UnregisterScriptObject(const char* name) {
 
     if (name) {
         lua_pushnil(L);
-        lua_pushstring(L, name);
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, name);
     }
 }
 

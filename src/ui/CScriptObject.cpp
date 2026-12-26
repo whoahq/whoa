@@ -24,8 +24,7 @@ int32_t CScriptObject::GetObjectType() {
 CScriptObject* CScriptObject::GetScriptObjectByName(const char* name, int32_t type) {
     lua_State* L = FrameScript_GetContext();
 
-    lua_pushstring(L, name);
-    lua_rawget(L, LUA_GLOBALSINDEX);
+    lua_getglobal(L, name);
 
     if (lua_type(L, -1) == 5) {
         lua_rawgeti(L, -1, 0);
