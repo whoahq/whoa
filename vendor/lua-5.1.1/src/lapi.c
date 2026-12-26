@@ -934,8 +934,10 @@ LUA_API int lua_gc (lua_State *L, int what, int data) {
       break;
     }
     case LUA_GCSETPAUSE: {
-      res = g->gcpause;
-      g->gcpause = data;
+      if (data > 0) {
+        res = g->gcpause;
+        g->gcpause = data;
+      }
       break;
     }
     case LUA_GCSETSTEPMUL: {
