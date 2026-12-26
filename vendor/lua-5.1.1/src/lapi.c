@@ -34,7 +34,16 @@
 const char lua_ident[] =
   "$Lua: " LUA_RELEASE " " LUA_COPYRIGHT " $\n"
   "$Authors: " LUA_AUTHORS " $\n"
-  "$URL: www.lua.org $\n";
+  "$URL: www.lua.org $\n"
+  "$Permission is hereby granted, free of charge, to any person obtaining$\n"
+  "$a copy of this software and associated documentation files (the$\n"
+  "$'Software'), to deal in the Software without restriction, including$\n"
+  "$without limitation the rights to use, copy, modify, merge, publish,$\n"
+  "$distribute, sublicense, and/or sell copies of the Software, and to$\n"
+  "$permit persons to whom the Software is furnished to do so, subject to$\n"
+  "$the following conditions:$\n"
+  "$The above copyright notice and this permission notice shall be$\n"
+  "$included in all copies or substantial portions of the Software.$\n";
 
 static int lua_decimalconvert = 0;
 
