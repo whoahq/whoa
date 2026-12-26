@@ -102,6 +102,8 @@ int luaO_str2d (const char *s, lua_Number *result) {
 
 
 static void pushstr (lua_State *L, const char *str) {
+  if (!str)
+    str = "(null)";
   setsvalue2s(L, L->top, luaS_new(L, str));
   incr_top(L);
 }
