@@ -952,8 +952,7 @@ void CSimpleFrame::LoadXML_Scripts(const XMLNode* root, CStatus* status) {
                 int32_t luaRef;
                 const char* frameName;
 
-                lua_pushstring(L, functionLookup);
-                lua_rawget(L, LUA_GLOBALSINDEX);
+                lua_getglobal(L, functionLookup);
 
                 luaRef = luaL_ref(L, LUA_REGISTRYINDEX);
 

@@ -227,26 +227,20 @@ void FrameScript_Execute(int32_t function, FrameScript_Object* objectThis, int32
         // SStrCopy((char *)&v14, "DBG:", 0x7FFFFFFF);
         // SStrCopy(v17 + 4, name, 0x7FFFFFFF);
 
-        lua_pushstring(L, "this");
-        lua_rawget(L, LUA_GLOBALSINDEX);
+        lua_getglobal(L, "this");
 
         if (!objectThis->lua_registered) {
             objectThis->RegisterScriptObject(0);
         }
 
         lua_rawgeti(L, LUA_REGISTRYINDEX, objectThis->lua_objectRef);
-        lua_pushstring(L, "this");
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, "this");
     }
 
     if (event) {
-        lua_pushstring(L, "event");
-        lua_rawget(L, LUA_GLOBALSINDEX);
+        lua_getglobal(L, "event");
         lua_pushvalue(L, v20);
-        lua_pushstring(L, "event");
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, "event");
     }
 
     static char argName[] = { 'a', 'r', 'g', '0', 0, 0, 0 };
@@ -265,12 +259,9 @@ void FrameScript_Execute(int32_t function, FrameScript_Object* objectThis, int32
                 argName[4] = 0;
             }
 
-            lua_pushstring(L, argName);
-            lua_rawget(L, LUA_GLOBALSINDEX);
+            lua_getglobal(L, argName);
             lua_pushvalue(L, v20 + i);
-            lua_pushstring(L, argName);
-            lua_insert(L, -2);
-            lua_rawset(L, LUA_GLOBALSINDEX);
+            lua_setglobal(L, argName);
         }
     }
 
@@ -306,21 +297,15 @@ void FrameScript_Execute(int32_t function, FrameScript_Object* objectThis, int32
             argName[4] = 0;
         }
 
-        lua_pushstring(L, argName);
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, argName);
     }
 
     if (event) {
-        lua_pushstring(L, "event");
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, "event");
     }
 
     if (objectThis) {
-        lua_pushstring(L, "this");
-        lua_insert(L, -2);
-        lua_rawset(L, LUA_GLOBALSINDEX);
+        lua_setglobal(L, "this");
     }
 
     lua_settop(L, -1 - argCount);
@@ -576,8 +561,7 @@ int32_t FrameScript_GetVariable(const char* a1, const char** a2) {
 
     int32_t v3 = 0;
 
-    lua_pushstring(L, a1);
-    lua_rawget(L, LUA_GLOBALSINDEX);
+    lua_getglobal(L, a1);
 
     if (lua_isstring(L, -1)) {
         v3 = 1;
@@ -1055,9 +1039,7 @@ void FrameScript_UnregisterFunction(const char* name) {
     auto L = FrameScript::s_context;
 
     lua_pushnil(L);
-    lua_pushstring(L, name);
-    lua_insert(L, -2);
-    lua_rawset(L, LUA_GLOBALSINDEX);
+    lua_setglobal(L, name);
 }
 
 void FrameScript_UnregisterScriptEvent(FrameScript_Object* object, FrameScript_EventObject* event) {

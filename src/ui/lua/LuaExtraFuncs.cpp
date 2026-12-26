@@ -93,8 +93,7 @@ int32_t securecall(lua_State* L) {
     // If string is provided, resolve to actual function
     if (lua_isstring(L, 1)) {
         auto fnName = lua_tostring(L, 1);
-        lua_pushstring(L, fnName);
-        lua_rawget(L, LUA_GLOBALSINDEX);
+        lua_getglobal(L, fnName);
         lua_remove(L, 1);
         lua_insert(L, 1);
     }
